@@ -1,0 +1,22 @@
+amcl:
+    ros__parameters:
+        use_sim_time: True
+        # The crucial part: "base_frame_id" must be just "base_link"
+        # because the TF tree will be prefixed by the namespace automatically
+        base_frame_id: "base_link"
+        odom_frame_id: "odom"
+        map_frame_id: "map"
+        set_initial_pose: true
+
+local_costmap:
+    local_costmap:
+        ros__parameters:
+            global_frame: "odom" # This becomes robot1/odom automatically inside namespace
+            robot_base_frame: "base_link"
+            rolling_window: true
+
+global_costmap:
+    global_costmap:
+        ros__parameters:
+            robot_base_frame: "base_link"
+            global_frame: "map" # Map is usually NOT namespaced, which is good

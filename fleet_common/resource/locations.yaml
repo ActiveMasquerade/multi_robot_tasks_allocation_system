@@ -1,0 +1,32 @@
+locations:
+    - id: terminal_1
+      type: TERMINAL
+      frame: map
+      pose:
+          x: 1.0
+          y: 2.0
+          yaw: 0.0
+
+    - id: terminal_7
+      type: TERMINAL
+      frame: map
+      pose:
+          x: 8.5
+          y: 3.2
+          yaw: 1.57
+
+    - id: idle_1
+      type: IDLE
+      frame: map
+      pose:
+          x: 0.5
+          y: 0.5
+          yaw: 0.0
+
+    - id: idle_2
+      type: IDLE
+      frame: map
+      pose:
+          x: 9.0
+          y: 9.0
+          yaw: 3.14
