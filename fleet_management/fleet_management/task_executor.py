@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+from nav2_msgs.action import NavigateToPose
+from rclpy.action import ActionClient
+from fleet_interfaces.msg import TaskFeedback
 
 import rclpy
 from rclpy.node import Node
@@ -10,7 +13,12 @@ class TaskExecutor(Node):
         super().__init__("task_executor")
         self.my_robot_id = self.get_namespace().strip('/')
         self.my_idle_id = self.my_robot_id.replace("robot", "idle_")
-
+        self.nav_client = ActionClient(
+            self,
+            NavigateToPose,
+            "navigate_to_pose"
+        )   
+        self.state = "IDLE"
         self.terminals = {}
         self.idle_locations = {}
         self.locations_initialized = False
