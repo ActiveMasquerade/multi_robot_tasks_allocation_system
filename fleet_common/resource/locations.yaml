@@ -1,32 +1,99 @@
+# Terminal and idle locations in the map frame (fleet_common/maps/my_map).
+# The mapped area is roughly x in [-3.4, 3.0], y in [-1.8, 2.1].
+# Idle locations match the robot spawn poses in robots.yaml.
 locations:
     - id: terminal_1
       type: TERMINAL
       frame: map
       pose:
-          x: 1.0
-          y: 2.0
+          x: -2.8
+          y: 1.5
           yaw: 0.0
+
+    - id: terminal_2
+      type: TERMINAL
+      frame: map
+      pose:
+          x: -2.8
+          y: -1.2
+          yaw: 0.0
+
+    - id: terminal_3
+      type: TERMINAL
+      frame: map
+      pose:
+          x: -0.3
+          y: 1.5
+          yaw: 0.0
+
+    - id: terminal_4
+      type: TERMINAL
+      frame: map
+      pose:
+          x: 0.2
+          y: -1.2
+          yaw: 1.57
+
+    - id: terminal_5
+      type: TERMINAL
+      frame: map
+      pose:
+          x: 2.4
+          y: 1.5
+          yaw: 3.14
+
+    - id: terminal_6
+      type: TERMINAL
+      frame: map
+      pose:
+          x: 2.4
+          y: -1.2
+          yaw: 3.14
 
     - id: terminal_7
       type: TERMINAL
       frame: map
       pose:
-          x: 8.5
-          y: 3.2
-          yaw: 1.57
+          x: 0.1
+          y: 0.0
+          yaw: 0.0
+
+    - id: terminal_8
+      type: TERMINAL
+      frame: map
+      pose:
+          x: -2.4
+          y: 0.2
+          yaw: 0.0
 
     - id: idle_1
       type: IDLE
       frame: map
       pose:
-          x: 0.5
-          y: 0.5
+          x: -1.5
+          y: -0.5
           yaw: 0.0
 
     - id: idle_2
       type: IDLE
       frame: map
       pose:
-          x: 9.0
-          y: 9.0
-          yaw: 3.14
+          x: -1.5
+          y: 0.5
+          yaw: 0.0
+
+    - id: idle_3
+      type: IDLE
+      frame: map
+      pose:
+          x: 1.5
+          y: -0.5
+          yaw: 0.0
+
+    - id: idle_4
+      type: IDLE
+      frame: map
+      pose:
+          x: 1.5
+          y: 0.5
+          yaw: 0.0
