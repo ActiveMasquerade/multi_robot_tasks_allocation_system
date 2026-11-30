@@ -101,8 +101,9 @@ Each cycle has two stages
    terminal. `scipy.optimize.linear_sum_assignment` solves it optimally,
    including when the numbers of robots and tasks differ. If scipy is
    missing, the manager uses a greedy cheapest-pair heuristic instead. A
-   robot that has already failed a task gets a large penalty on that task,
-   so a retry goes to a different robot when one is available.
+   robot that failed a task may not take it again for `retry_cooldown`
+   seconds. After that it gets a large cost penalty on that task, so retries
+   prefer other robots.
 
 Terminal conflicts can't be expressed in an assignment matrix. So stage 1
 decides **which** tasks run and stage 2 decides **who** runs them.
@@ -125,6 +126,7 @@ task releases both.
 | Goal takes longer than `nav_goal_timeout` (executor, 120 s) | executor → `TIMEOUT` | Same as above |
 | Task takes longer than `task_timeout` (manager, 300 s) | manager | Sends `/robotN/cancel`, then same as above |
 | Executor dies (no heartbeat for `heartbeat_timeout`, 5 s) | manager | Re-queues the task and marks the robot `OFFLINE` until heartbeats resume. If the robot comes back still running the old task, it is told to cancel. |
+| Executor restarted mid-task (reports `IDLE` while the manager has it `BUSY`) | manager | Re-queues the task, or completes it if it was already delivered |
 | Executor not idle / unknown terminal | executor → `REJECTED` | Re-queues the task. The robot stays `IDLE`. |
 | `max_consecutive_failures` (3) failures in a row | manager | Robot → `UNAVAILABLE`; it gets no more tasks |
 | Task re-queued more than `max_retries` (3) times | manager | The task is dropped and an error is logged |
@@ -286,6 +288,7 @@ Task manager parameters (set them with `--ros-args -p name:=value`, or in the la
 | `task_timeout` | `300.0` | Maximum time from assignment to delivery (s) |
 | `heartbeat_timeout` | `5.0` | Executor considered dead after this long without a heartbeat (s) |
 | `max_retries` | `3` | Re-queues before a task is dropped |
+| `retry_cooldown` | `30.0` | How long a robot is kept off a task it just failed (s) |
 | `max_consecutive_failures` | `3` | Failures before a robot becomes `UNAVAILABLE` |
 | `require_heartbeat` | `true` | Only assign to robots whose executor is alive |
 | `metrics_period` / `metrics_csv` | `30.0` / `""` | Metrics logging interval (s) and per-task CSV path |
