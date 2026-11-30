@@ -28,7 +28,7 @@ from nav2_common.launch import RewrittenYaml
 
 def generate_launch_description():
     # Get the launch directory
-    bringup_dir = get_package_share_directory('turtlebot3_multi_robot')
+    bringup_dir = get_package_share_directory('fleet_launch')
 
     namespace = LaunchConfiguration('namespace')
     map_yaml_file = LaunchConfiguration('map')
@@ -144,6 +144,8 @@ def generate_launch_description():
                 arguments=['--ros-args', '--log-level', log_level],
                 parameters=[{'use_sim_time': use_sim_time},
                             {'autostart': autostart},
+                            # many stacks start at once: allow slow bonds
+                            {'bond_timeout': 20.0},
                             {'node_names': ['amcl']}]),
              Node(
                 condition=IfCondition(map_server),
@@ -154,6 +156,8 @@ def generate_launch_description():
                 arguments=['--ros-args', '--log-level', log_level],
                 parameters=[{'use_sim_time': use_sim_time},
                             {'autostart': autostart},
+                            # many stacks start at once: allow slow bonds
+                            {'bond_timeout': 20.0},
                             {'node_names': ['map_server']}])
         ]
     )

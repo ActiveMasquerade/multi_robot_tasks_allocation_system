@@ -25,7 +25,8 @@ setup(
     entry_points={
         'console_scripts': [
             "task_manager=fleet_management.task_manager:main",
-            "task_executor=fleet_management.task_executor:main"
+            "task_executor=fleet_management.task_executor:main",
+            "send_tasks=fleet_management.send_tasks:main"
         ],
     },
 )

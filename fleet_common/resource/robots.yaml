@@ -1,9 +1,16 @@
+# One entry per robot. Adding a robot = adding one entry here
+# (plus an idle location in locations.yaml).
+# spawn: Gazebo spawn pose, also used as the AMCL initial pose.
 robots:
     - id: robot1
       idle_location: idle_1
+      spawn: {x: -1.5, y: -0.5, yaw: 0.0}
     - id: robot2
       idle_location: idle_2
+      spawn: {x: -1.5, y: 0.5, yaw: 0.0}
     - id: robot3
       idle_location: idle_3
+      spawn: {x: 1.5, y: -0.5, yaw: 0.0}
     - id: robot4
       idle_location: idle_4
+      spawn: {x: 1.5, y: 0.5, yaw: 0.0}

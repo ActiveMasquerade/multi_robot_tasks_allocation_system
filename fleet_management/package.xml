@@ -7,6 +7,18 @@
   <maintainer email="elderhu373@gmail.com">root</maintainer>
   <license>TODO: License declaration</license>
 
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>action_msgs</depend>
+  <depend>nav2_msgs</depend>
+  <depend>fleet_interfaces</depend>
+  <exec_depend>fleet_common</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <!-- optional: enables optimal (Hungarian) allocation, else greedy -->
+  <exec_depend>python3-scipy</exec_depend>
+
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
   <test_depend>ament_pep257</test_depend>
